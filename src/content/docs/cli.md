@@ -15,6 +15,7 @@ description: Everything you can type after hop.
 | `hop --view <id> [path]` | Open any view |
 | `hop -w` | Places, only from [this workspace](/docs/workspaces/#roots) |
 | `hop -a` | All of Places, whatever [`start`](/docs/settings/#behaviour) says |
+| `hop --refresh [folder]` | [Look for new and deleted repos](/docs/places/#refresh) now; `-r` for short |
 | `hop - [n]` | Back |
 | `hop + [n]` | Forward |
 | `hop -- <words>` | Go to a match, even if the words are a command |

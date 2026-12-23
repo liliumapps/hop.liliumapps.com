@@ -56,10 +56,13 @@ diff = "delta --paging=never --line-numbers --width={width}"
 
 | Setting | Default | Does |
 | --- | --- | --- |
-| `[[root]]` | | [Another folder to scan](/docs/places/#roots) |
+| `roots` | The usual code folders | [Folders to scan](/docs/places/#roots) |
+| `scan_depth` | `4` | How many levels below a root to look |
+| `[[workspace]]` | | [Your own workspace](/docs/places/#own), with a `name` and `folders` |
+| `hide` | `[]` | Folders or patterns left out of Places |
 | `ignore` | `[]` | Folder names never scanned |
 | `learn_levels` | `2` | How far above a newly visited repo to look for others |
-| `root_markers` | `[]` | [What marks a workspace](/docs/workspaces/#roots) |
+| `root_markers` | `[]` | [What marks a workspace](/docs/places/#workspaces) |
 | `file_ignore` | `[]` | More files to hide, such as `"*.lock"` |
 | `show_ignored` | `false` | Start with ignored files shown |
 

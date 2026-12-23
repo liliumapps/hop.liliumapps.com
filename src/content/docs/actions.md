@@ -29,6 +29,7 @@ The same key can do different things on different screens.
 | --- | --- | --- |
 | `place.pin` |  | Pin or unpin the place |
 | `place.clone` |  | Clone a repo |
+| `place.hide` |  | Hide the place from Places |
 | `place.trash` |  | Move the folder to the Trash |
 | `place.changed-only` | `tab` | Show only repos with changes |
 

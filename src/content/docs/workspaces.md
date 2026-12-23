@@ -4,7 +4,7 @@ label: Workspaces
 description: Sync, search, and switch branch across a folder of repos.
 ---
 
-A folder that holds repos is a workspace. Press **→** on one in Places, or run
+A folder that holds several repos is a [workspace](/docs/places/#workspaces). Press **→** on one in Places, or run
 `hop .` inside it.
 
 ## Sync everything {#sync}
@@ -35,7 +35,7 @@ Your own commands can run on every repo too, with
 ## Only this workspace {#roots}
 
 `hop . <folder>` lists only the repos in that folder. To have hop find the
-workspace itself, name a file or folder that marks its top:
+workspace itself, however deep it is, name a file or folder that marks its top:
 
 ```toml
 root_markers = [".workspace", "pnpm-workspace.yaml"]

@@ -12,8 +12,8 @@ terminal. To check, run `type hop`: it should say that hop is a function.
 ## A repo isn't in the list {#missing}
 
 Press **^r** to scan again. If it's outside the
-[folders hop scans](/docs/places/#roots), `cd` into it once, or add its folder as a
-`[[root]]`. Folders named `build`, `dist`, `vendor`, `target`, `out`, and
+[folders hop scans](/docs/places/#roots), `cd` into it once, or add its folder to
+`roots`. Folders named `build`, `dist`, `vendor`, `target`, `out`, and
 `node_modules` are never scanned.
 
 ## My settings don't do anything {#settings}

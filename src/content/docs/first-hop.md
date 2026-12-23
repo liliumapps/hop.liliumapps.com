@@ -21,8 +21,8 @@ hop -           # back to where you were
 
 ## 2. See what changed
 
-Open `hop` again and look at **Needs attention**, at the top. Pick a repo with
-a yellow dot and press **→**. You're in **Changes**, with files on the left and
+Open `hop` again and press **tab** to list only the repos with changes. Pick one
+and press **→**. You're in **Changes**, with files on the left and
 the diff on the right.
 
 - **↑ ↓** pick a file, and **enter** moves into its diff.
