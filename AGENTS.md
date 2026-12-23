@@ -10,5 +10,4 @@ terminal styles are the theme's `src/styles/tui.css`.
   that describes it, the demo if it shows it, and run `npm run actions`.
 - **Demo:** it follows hop's real keys and words. Use made-up repos only, never
   names from someone's own computer. Tab must keep moving the browser's focus.
-- Deploying is by hand until hop is released (see README.md). Pushing and
-  deploying need approval.
+- Pushing `main` deploys to GitHub Pages. Pushing needs approval.
