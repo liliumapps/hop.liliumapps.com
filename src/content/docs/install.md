@@ -4,14 +4,17 @@ label: Install
 description: Build hop on macOS or Linux and add it to zsh, bash, or fish.
 ---
 
-hop runs on macOS and Linux, and needs `git`. It has not had a public release
-yet, so for now you build it from its source.
+hop runs on macOS and Linux, and needs `git`. It is free and
+[open source](https://github.com/liliumapps/hop). There is no packaged release yet, so
+for now you build it.
 
 ## Build it
 
-You need [Go](https://go.dev/dl/) 1.25 or later. In hop's source folder:
+You need [Go](https://go.dev/dl/) 1.25 or later.
 
 ```sh
+git clone https://github.com/liliumapps/hop
+cd hop
 make install
 ```
 
@@ -20,6 +23,8 @@ This builds hop and puts it in `~/.local/bin`. Check that your shell finds it:
 ```sh
 hop --version
 ```
+
+To update, run `git pull` and `make install` in that folder.
 
 > **Command not found?** Add `export PATH="$HOME/.local/bin:$PATH"` to your
 > shell's settings file and open a new terminal.

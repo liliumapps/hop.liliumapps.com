@@ -1,7 +1,7 @@
 name: Deploy website
 
-# Run by hand until hop is released: this repository is private and has no
-# Pages site yet. Then add `push: branches: [main]`, as on the other sites.
+# Run by hand until hop is released: this repository has no Pages site yet.
+# Then add `push: branches: [main]`, as on the other sites.
 on:
   workflow_dispatch:
 

@@ -3,7 +3,8 @@
 export const facts = [
   "Runs on macOS and Linux, in zsh, bash, and fish",
   "Works on the git repos already on your disk; there is no account and no server",
-  "Not released publicly yet: for now it is built from source",
+  "Free and open source under the MIT license: https://github.com/liliumapps/hop",
+  "No packaged release yet: for now it is built from source",
   "Made by Lilium Apps (https://liliumapps.com)",
 ]
 
@@ -51,5 +52,13 @@ export const faq: [string, string][] = [
   ["Does hop send my code anywhere?", "hop has no account, server, or analytics. The network is used when git fetches, pulls, pushes, or clones, and by the agents and commands you choose to run. By default it never fetches on its own."],
   ["Can I change the keys?", "Yes. Every action has an id, and you can bind any of them in config.toml. Enter, esc, tab, the arrows, digits, and vim movement stay as they are."],
   ["Does it run on Windows?", "No. hop runs on macOS and Linux."],
-  ["Can I get it now?", "hop has not had a public release yet. The guide shows how to build it if you have the source."],
+  ["Can I get it now?", "Yes, by building it: hop is free and open source, and the guide takes you from cloning it to your first hop. There is no packaged release yet."],
+]
+
+// hop in the Herdr desktop app, with made-up repos (public/screens).
+export const shots = [
+  { src: "/screens/herdr-go.webp", key: "⌘⇧O", name: "Go to a repo", text: "Pick any repo. It opens as a space, or Herdr shows the one you have.", alt: "hop's list of repos over Herdr, with the ones that need attention at the top" },
+  { src: "/screens/herdr-note.webp", key: "⌘⇧R", name: "Review", text: "What the agent in front of you changed. Leave a note on any line.", alt: "hop over an agent in Herdr: the changes in cart.go, with a note being written on line 30" },
+  { src: "/screens/herdr-send.webp", key: "a", name: "Send notes", text: "Your notes go to the agent already running in that repo.", alt: "hop asking where to send one note, with the running Claude Code first" },
+  { src: "/screens/herdr-tab.webp", key: "⌘⌥R", name: "Review in a tab", text: "The same review in a tab of its own, beside your agents, for as long as you need it.", alt: "hop in its own Herdr tab next to the api, refunds, and web agents, showing the changes in cart.go" },
 ]

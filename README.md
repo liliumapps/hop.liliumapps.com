@@ -23,8 +23,8 @@ npm run art      # redraw the icons from the hare
 
 ## Before it goes live
 
-hop's repository is private and has no release, so the site says it isn't
-released yet. When it is, update `src/data/content.ts` (the last question and the
+hop is open source but has no packaged release, so the site says to build it.
+When there is one, update `src/data/content.ts` (the last question and the
 facts), the closing section of the home page, and `src/content/docs/install.md`.
 The workflow in
 `.github/workflows` only runs by hand until then; turn on GitHub Pages and let it

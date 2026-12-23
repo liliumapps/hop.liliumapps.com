@@ -4,12 +4,13 @@
 import site from "../../site.config"
 import Base from "@liliumapps/web/layouts/Base.astro"
 import Palette from "@liliumapps/web/components/tui/Palette.astro"
+import Slides from "@liliumapps/web/components/tui/Slides.astro"
 import Window from "@liliumapps/web/components/tui/Window.astro"
 import Faq from "@liliumapps/web/components/Faq.astro"
 import { faqJsonLd } from "@liliumapps/web/seo"
 import Hare from "../components/Hare.astro"
 import { light, dark } from "../data/palette"
-import { board, faq, rows } from "../data/content"
+import { board, faq, rows, shots } from "../data/content"
 import { pixels, cols } from "../data/pixels"
 import { render, start } from "../demo/hop"
 
@@ -169,6 +170,13 @@ const keys: [string, string, string][] = [
     <p class="board-said" data-board-said><b>{board.x[0]}</b><span>{board.x[1]}</span></p>
   </section>
 
+  <section class="section wide" id="herdr">
+    <h2>Over your agents, too.</h2>
+    <p class="lead">Do your agents live in <a href="https://herdr.dev">Herdr</a>? One key opens hop on top of them, in the terminal or the desktop app. Press <kbd>esc</kbd> and you are back where you were.</p>
+    <Slides label="hop in Herdr" width={2000} height={1283} slides={shots} />
+    <p class="also"><a href="/docs/herdr/">Set up hop in Herdr</a></p>
+  </section>
+
   <section class="section wide">
     <h2>It opens the odd files too.</h2>
     <p class="lead">Press <kbd>2</kbd> and read things as they are meant to look. Files that change on disk refresh where you left them.</p>
@@ -234,10 +242,10 @@ const keys: [string, string, string][] = [
     <div>
       <div>
         <h2>Ready when you are.</h2>
-        <p>hop hasn't had its public release yet. The guide covers building it, setting up your shell, and every key.</p>
+        <p>hop is free and open source. There is no packaged release yet, so you build it with one command. The guide covers that, setting up your shell, and every key.</p>
         <div class="stage-actions">
           <a class="button" href="/docs/install/">Get started</a>
-          <a class="button plain" href="/docs/keys/">See every key</a>
+          <a class="button plain" href={site.source.url}>View on GitHub</a>
         </div>
       </div>
       <Hare />

@@ -10,6 +10,7 @@ export default defineSite({
     "hop is a terminal app for macOS and Linux that jumps between your git repos, shows which ones need you, and lets you review, stage, and commit changes from the keyboard.",
   url: "https://hop.liliumapps.com",
   utmSource: "hop_site",
+  source: { url: "https://github.com/liliumapps/hop", license: "MIT" },
   brand: { seed: "#6b35d9" },
   fonts: {
     load: ["@fontsource-variable/bricolage-grotesque", "@fontsource-variable/jetbrains-mono"],

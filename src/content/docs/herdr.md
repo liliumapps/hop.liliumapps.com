@@ -13,7 +13,8 @@ each is set up separately.
 
 ## In the terminal {#terminal}
 
-You need Herdr 0.9 or later. In hop's source folder:
+You need Herdr 0.9 or later. In the folder you
+[cloned hop into](/docs/install/):
 
 ```sh
 make herdr
@@ -79,6 +80,8 @@ They are in the app's command palette too: search for hop. Run
 Press **prefix f**, or **⌘⇧O** in the app, and pick a repo as usual. If it is already open, Herdr shows it.
 If not, it opens in a new workspace (the app calls these spaces).
 
+![hop's list of repos over Herdr, with the ones that need attention at the top](/screens/herdr-go.webp)
+
 ## Open the folder you're in {#here}
 
 **prefix .** or **⌘⇧E** opens the repo of the pane you're in, or the repos in its
@@ -90,9 +93,15 @@ folder, like [`hop .`](/docs/shell/#here). **esc** closes it. With **prefix >** 
 **prefix i** or **⌘⇧R** shows the changes in the repo of the pane you're in.
 **prefix ⇧I** or **⌘⌥R** puts them in a tab.
 
+![The changes in cart.go over an agent in Herdr, with a note being written on line 30](/screens/herdr-note.webp)
+
+![hop in its own Herdr tab, next to three agents](/screens/herdr-tab.webp)
+
 Press **A** to [leave notes](/docs/agents/), then **a** to send them. Agents already
 running in that repo come first in the list, with what each is doing. The one you
 pick gets your notes as its next message.
+
+![hop asking where to send one note, with the running Claude Code first](/screens/herdr-send.webp)
 
 If it is waiting for an answer, nothing is sent and your notes stay. Reply to it
 first, then send again.
