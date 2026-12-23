@@ -1,0 +1,21 @@
+{
+  "name": "hop.liliumapps.com",
+  "private": true,
+  "description": "hop.liliumapps.com — the website and documentation for hop",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro build && node ../../liliumapps/lilium-web/scripts/check-site.mjs dist",
+    "art": "node scripts/art.mjs",
+    "actions": "node scripts/actions.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@liliumapps/web": "file:../../liliumapps/lilium-web",
+    "astro": "^7.5.1"
+  }
+}

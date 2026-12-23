@@ -1,0 +1,261 @@
+---
+// The home page: a hop you can play with, then what it does, in the order you
+// would do it. Words are in src/data/content.ts; looks are the theme's tui.css.
+import site from "../../site.config"
+import Base from "@liliumapps/web/layouts/Base.astro"
+import Palette from "@liliumapps/web/components/tui/Palette.astro"
+import Window from "@liliumapps/web/components/tui/Window.astro"
+import Faq from "@liliumapps/web/components/Faq.astro"
+import { faqJsonLd } from "@liliumapps/web/seo"
+import Hare from "../components/Hare.astro"
+import { light, dark } from "../data/palette"
+import { board, faq, rows } from "../data/content"
+import { pixels, cols } from "../data/pixels"
+import { render, start } from "../demo/hop"
+
+const appLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: site.name,
+  operatingSystem: "macOS, Linux",
+  applicationCategory: "DeveloperApplication",
+  description: site.description,
+  url: `${site.url}/`,
+  image: `${site.url}/icon-512.png`,
+  author: { "@type": "Organization", name: "Lilium Apps", url: "https://liliumapps.com" },
+}
+const keys: [string, string, string][] = [
+  ["ArrowUp", "↑", "Up"], ["ArrowDown", "↓", "Down"], ["ArrowRight", "→", "Open"], ["Enter", "enter", "Go there"],
+  ["x", "x", "Mark reviewed"], [" ", "space", "Stage"], ["A", "A", "Add a note"], ["a", "a", "Send to an agent"], ["c", "c", "Commit"],
+  ["Tab", "tab", "Changed only"], ["^t", "^t", "Worktrees"], ["^k", "^k", "Commands"], ["Escape", "esc", "Back"],
+]
+---
+<Base path="/" jsonLd={[appLd, faqJsonLd(faq)]}>
+  <Palette light={light} dark={dark} />
+
+  <section class="stage">
+    <div class="stage-inner">
+      <h1>Every repo is one hop away.</h1>
+      <div class="stage-row">
+        <p class="stage-lead">hop is a terminal app that jumps between your git repos, shows which ones need you, and lets you review, stage, and commit without leaving the keyboard.</p>
+        <div class="stage-actions">
+          <a class="button" href="/docs/install/">Get started</a>
+          <a class="button plain" href="/docs/">Read the docs</a>
+        </div>
+      </div>
+
+      <div class="demo" data-demo>
+        <div class="demo-hare" data-hare><Hare /></div>
+        <div class="tui demo-screen" data-screen tabindex="0" role="group" aria-label="A hop you can try. Click it and use your keyboard, or use the buttons below." set:html={render(start())} />
+        <div class="demo-said">
+          <p><kbd class="cap" data-cap>hop</kbd> <span data-said>Type hop, anywhere in your terminal.</span></p>
+          <button class="demo-play" type="button" data-play>Play the tour</button>
+        </div>
+        <div class="demo-keys" role="group" aria-label="Keys for the demo">
+          {keys.map(([key, label, name]) => <button type="button" data-key={key} aria-label={`${label}: ${name}`} title={name}>{label}</button>)}
+        </div>
+        <p class="hidden-live" aria-live="polite" data-live></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wide">
+    <h2>One line tells you if a repo needs you.</h2>
+    <p class="lead">Repos with something going on rise to the top. Clean ones stay dim until you want them.</p>
+    <Window>
+      <dl class="anatomy">
+        <div class="name"><dt><span class="yel">●</span> gateway</dt><dd><span>The repo. The dot says it has changes</span></dd></div>
+        <div class="yel"><dt>2</dt><dd><span>Files changed and not committed</span></dd></div>
+        <div class="grn"><dt>↑1</dt><dd><span>One commit to push</span></dd></div>
+        <div class="cyn"><dt>↓1</dt><dd><span>One commit to pull</span></dd></div>
+        <div class="cyn"><dt>feat/limits</dt><dd><span>The branch, shown only when it isn't the usual one</span></dd></div>
+        <div class="dim"><dt>20h</dt><dd><span>Since the last commit or edit</span></dd></div>
+      </dl>
+    </Window>
+  </section>
+
+  <section id="how" class="section wide">
+    <ol class="trail">
+      <li>
+        <div class="trail-text">
+          <h2>Hop to it.</h2>
+          <p class="lead">Type part of a name and press enter. Your shell is there: not a new window, the same one. If you know where you're going, skip the list and say so.</p>
+        </div>
+        <Window title="zsh">
+          <pre><span class="dim">~</span> <span class="acc">❯</span> hop web
+<span class="dim">~/code/shop/web</span> <span class="cyn">feat/checkout</span> <span class="acc">❯</span> hop gate
+<span class="dim">~/code/platform/gateway</span> <span class="acc">❯</span> hop - <span class="cmt"># back</span>
+<span class="dim">~/code/shop/web</span> <span class="cyn">feat/checkout</span> <span class="acc">❯</span> hop -c <span class="cmt"># review</span></pre>
+        </Window>
+        <svg class="trail-arc" viewBox="0 0 400 120" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 34Q62 -34 124 66Q188 -26 252 88Q322 0 400 118" stroke-width="4" stroke-dasharray="1 13" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      </li>
+      <li>
+        <div class="trail-text">
+          <h2>Read what changed.</h2>
+          <p class="lead">Mark each file or hunk as you read it. When an agent edits it again, the mark clears, and <kbd>L</kbd> shows only what is new since your last look. Stage a file, a hunk, or three lines out of one.</p>
+        </div>
+        <Window title="hop › api › cart.go">
+          <div class="tui-body">
+            <div class="d hunk">func (c *Cart) Total() int · line 33</div>
+            <div class="d"><i>25</i><i>32</i><b> </b><code><span class="kw">for</span> _, it := <span class="kw">range</span> c.Items {"{"}</code></div>
+            <div class="d del"><i>26</i><i></i><b>-</b><code>{"    "}sum += it.Price</code></div>
+            <div class="d add picked"><i></i><i>33</i><b>+</b><code>{"    "}sum += it.Price * it.Count</code></div>
+            <div class="d"><i>27</i><i>34</i><b> </b><code>{"}"}</code></div>
+            <div class="note"><span class="h">Feedback on cart.go:33</span><br />Add a test for a count of zero.<span class="cur"></span></div>
+          </div>
+        </Window>
+        <svg class="trail-arc back" viewBox="0 0 400 120" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 34Q62 -34 124 66Q188 -26 252 88Q322 0 400 118" stroke-width="4" stroke-dasharray="1 13" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      </li>
+      <li>
+        <div class="trail-text">
+          <h2>Send it back.</h2>
+          <p class="lead">Your notes become one prompt, with every file and line in place. hop opens Claude Code, Codex, Gemini CLI, or your own agent in that repo. Come back when it's done and read only the difference.</p>
+        </div>
+        <Window title="~/code/shop/api">
+          <pre><span class="acc">❯</span> claude
+
+<span class="name">### 1. `cart.go:33`</span>
+<span class="dim">&gt;</span> Add a test for a count of zero.
+
+<span class="name">### 2. `cart.go:19-25`</span>
+<span class="dim">&gt;</span> Pull this loop out into its own function.</pre>
+        </Window>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section wide">
+    <h2>Six agents, one screen.</h2>
+    <p class="lead">Give each agent its own worktree and <kbd>^t</kbd> shows what all of them are up to. In a folder of repos, <kbd>^s</kbd> fetches everything, moves the clean ones forward, and tells you what it left alone.</p>
+    <div class="pair">
+      <Window title="^t  worktrees">
+        <div class="tui-body">
+          <div class="r"><span class="l"><span class="h">api</span>  <span class="dim">~/code/shop</span></span></div>
+          <div class="r sel"><span class="l">● api-discounts</span><span class="e">+1 commit  2  13m</span></div>
+          <div class="r"><span class="l">  api-receipts</span><span class="e"><span class="grn">+1 commit</span>     <span class="dim">13m</span></span></div>
+          <div class="r"><span class="l"><span class="yel">●</span> api-refunds</span><span class="e"><span class="grn">+3 commits</span>  <span class="yel">5</span>  <span class="dim">21m</span></span></div>
+          <div class="r"><span class="l">  api-search</span><span class="e"><span class="grn">+2 commits</span>     <span class="dim">40m</span></span></div>
+          <div class="r"><span class="l"><span class="yel">●</span> api-stock</span><span class="e"><span class="yel">1</span>   <span class="dim">2h</span></span></div>
+          <div class="r"><span class="l">  api-taxes</span><span class="e"><span class="grn">+4 commits</span>      <span class="dim">3h</span></span></div>
+        </div>
+      </Window>
+      <Window title="^s  sync shop/">
+        <div class="tui-body">
+          <div class="r"><span class="l">mobile</span><span class="e grn">moved forward</span></div>
+          <div class="r"><span class="l">docs</span><span class="e grn">moved forward</span></div>
+          <div class="r"><span class="l">lint</span><span class="e dim">up to date</span></div>
+          <div class="r"><span class="l">deploy</span><span class="e dim">up to date</span></div>
+          <div class="r"><span class="l">api</span><span class="e yel">left alone: local changes</span></div>
+          <div class="r"><span class="l">gateway</span><span class="e yel">left alone: diverged</span></div>
+          <div class="r"><span class="l">scratch</span><span class="e yel">left alone: no upstream</span></div>
+        </div>
+      </Window>
+    </div>
+  </section>
+
+  <section class="section wide" data-board>
+    <h2>Your hands stay here.</h2>
+    <p class="lead">The bright keys do something while you review. Point at one or tap it. If you forget them all, <kbd>^k</kbd> lists every command by name.</p>
+    <div class="board" role="group" aria-label="Keys in the Changes view">
+      {rows.map(line => (
+        <div class="board-row">
+          {[...line].map(k => board[k]
+            ? <button type="button" data-board-key={k} data-name={board[k][0]} data-what={board[k][1]} aria-pressed={k === "x" ? "true" : "false"} aria-label={`${k}: ${board[k][0]}. ${board[k][1]}`}>{k}</button>
+            : <span aria-hidden="true">{k}</span>)}
+        </div>
+      ))}
+      <div class="board-row"><button class="space" type="button" data-board-key=" " data-name="Stage the file" data-what="Stage or unstage the whole file." aria-pressed="false">space</button></div>
+    </div>
+    <p class="board-said" data-board-said><b>{board.x[0]}</b><span>{board.x[1]}</span></p>
+  </section>
+
+  <section class="section wide">
+    <h2>It opens the odd files too.</h2>
+    <p class="lead">Press <kbd>2</kbd> and read things as they are meant to look. Files that change on disk refresh where you left them.</p>
+    <div class="looks">
+      <Window title="orders.csv">
+        <div class="tui-body" tabindex="0" role="group" aria-label="A CSV file as a table">
+          <table>
+            <thead><tr><th scope="col">order</th><th scope="col">item</th><th scope="col" class="n">count</th><th scope="col" class="n">total</th></tr></thead>
+            <tbody>
+              <tr><td>1041</td><td>Oolong tea</td><td class="n">2</td><td class="n">8.00</td></tr>
+              <tr><td>1042</td><td>Teapot, blue</td><td class="n">1</td><td class="n">34.50</td></tr>
+              <tr><td>1043</td><td>Carrot cake</td><td class="n">12</td><td class="n">54.00</td></tr>
+              <tr><td>1044</td><td>Oolong tea</td><td class="n">1</td><td class="n">4.00</td></tr>
+              <tr><td>1045</td><td>Tea towel</td><td class="n">3</td><td class="n">21.00</td></tr>
+              <tr><td>1046</td><td>Lettuce, whole</td><td class="n">24</td><td class="n">36.00</td></tr>
+              <tr><td>1047</td><td>Carrot cake</td><td class="n">1</td><td class="n">4.50</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </Window>
+      <Window title="hare.png  16 × 16">
+        <div class="tui-body"><div class="pixels" role="img" aria-label="A pixel picture of a hare" style={`--cols:${cols}`}>{pixels.map(on => <i style={on ? `background:var(--t-${on})` : ""}></i>)}</div></div>
+      </Window>
+      <Window title="README.md">
+        <div class="tui-body"><p class="md1">api</p><p class="wrap">The cart and checkout service behind the shop.</p><br /><p class="md2">Run it</p><p class="wrap"><span class="chip">make run</span> starts it on your machine.</p></div>
+      </Window>
+      <Window title="server.log  following">
+        <pre tabindex="0"><span class="dim">09:41:07</span> <span class="grn">INFO </span> <span class="cyn">path</span>=/cart <span class="cyn">ms</span>=12
+<span class="dim">09:41:09</span> <span class="yel">WARN </span> slow query <span class="cyn">ms</span>=840
+<span class="dim">09:41:09</span> <span class="red">ERROR</span> checkout failed <span class="cyn">order</span>=1043
+<span class="dim">09:41:12</span> <span class="grn">INFO </span> retry worked <span class="cyn">order</span>=1043</pre>
+      </Window>
+    </div>
+    <p class="also">Also code with an outline, JSON and JSONL, zip and tar archives, PDF, SQLite, and a hex view for the rest. <a href="/docs/files/">See every preview</a></p>
+  </section>
+
+  <section class="section wide">
+    <h2>Teach it your tricks.</h2>
+    <p class="lead">A few lines of TOML put a command in the palette, with its own key, shown only where it makes sense. When that isn't enough, there's a JavaScript API.</p>
+    <div class="pair">
+      <Window title="~/.config/hop/config.toml">
+        <pre tabindex="0"><span class="acc">[[command]]</span>
+<span class="cyn">name</span>    = <span class="str">"Deploy {"{repo}"}"</span>
+<span class="cyn">run</span>     = <span class="str">"./deploy.sh"</span>
+<span class="cyn">key</span>     = <span class="str">"^y"</span>
+<span class="cyn">when</span>    = {"{ "}<span class="cyn">files</span> = <span class="str">"deploy.sh"</span>{" }"}
+<span class="cyn">confirm</span> = <span class="str">"Deploy {"{repo}"} from {"{branch}"}?"</span></pre>
+      </Window>
+      <Window title="^k">
+        <div class="tui-body">
+          <div class="r"><span class="l"><span class="h">›</span> dep<span class="cur"></span></span></div>
+          <div class="r sel"><span class="l">Custom   Deploy web</span><span class="e">^y</span></div>
+          <div class="note"><span class="h">Deploy web from main?</span><br /><span class="dim">Asked before it runs</span></div>
+        </div>
+      </Window>
+    </div>
+    <p class="also"><a href="/docs/commands/">Add a command</a> &nbsp; <a href="/docs/hooks/">React to events</a> &nbsp; <a href="/docs/javascript/">Write one in JavaScript</a></p>
+  </section>
+
+  <Faq items={faq} />
+
+  <section class="tui-close">
+    <div>
+      <div>
+        <h2>Ready when you are.</h2>
+        <p>hop hasn't had its public release yet. The guide covers building it, setting up your shell, and every key.</p>
+        <div class="stage-actions">
+          <a class="button" href="/docs/install/">Get started</a>
+          <a class="button plain" href="/docs/keys/">See every key</a>
+        </div>
+      </div>
+      <Hare />
+    </div>
+  </section>
+</Base>
+<script>
+  import "../demo/play"
+</script>
+<script>
+  const area = document.querySelector<HTMLElement>("[data-board]")!
+  const said = area.querySelector<HTMLElement>("[data-board-said]")!
+  const buttons = [...area.querySelectorAll<HTMLButtonElement>("[data-board-key]")]
+  const show = (b: HTMLButtonElement) => {
+    buttons.forEach(o => o.setAttribute("aria-pressed", String(o === b)))
+    said.innerHTML = "<b></b><span></span>"
+    said.firstElementChild!.textContent = b.dataset.name!
+    said.lastElementChild!.textContent = b.dataset.what!
+  }
+  for (const b of buttons) for (const e of ["pointerenter", "focus", "click"]) b.addEventListener(e, () => show(b))
+</script>
