@@ -34,7 +34,7 @@ Your own commands can run on every repo too, with
 
 ## Only this workspace {#roots}
 
-`hop -s <folder>` lists only what is in that folder. To have hop find the
+`hop . <folder>` lists only the repos in that folder. To have hop find the
 workspace itself, name a file or folder that marks its top:
 
 ```toml

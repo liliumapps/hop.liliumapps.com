@@ -13,8 +13,10 @@ screen you're on. You can [change most of them](/docs/settings/#keys).
 | --- | --- |
 | `^k` | Every command (also `:` in a repo) |
 | `?` | Keys for this screen |
-| `esc` | Step back |
-| `0` | Places |
+| `esc` | Step back, then quit |
+| `0` | Back to Places, or to [where you started hop](/docs/shell/#here) |
+| `q` | Quit (in a repo) |
+| `^c` | Quit |
 | `1` to `9` | The numbered views |
 | `^v` | Every view |
 | `^p` | Open a file |

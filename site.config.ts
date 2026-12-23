@@ -32,7 +32,7 @@ export default defineSite({
     description: "Install hop, find your way around, review changes, and make every key and command your own.",
     sections: [
       { title: "Start here", pages: ["install", "first-hop", "shell"] },
-      { title: "Every day", pages: ["places", "changes", "agents", "git", "files", "search", "worktrees", "workspaces"] },
+      { title: "Every day", pages: ["places", "changes", "agents", "herdr", "git", "files", "search", "worktrees", "workspaces"] },
       { title: "Make it yours", pages: ["settings", "views", "commands", "hooks", "javascript", "projects"] },
       { title: "Look it up", pages: ["keys", "cli", "actions", "data", "troubleshooting"] },
     ],

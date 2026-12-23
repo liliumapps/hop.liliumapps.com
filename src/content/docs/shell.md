@@ -40,6 +40,24 @@ hop README.md     # one file, rendered
 hop --view log    # any view by its id
 ```
 
+## Stay in one repo or folder {#here}
+
+hop stays where you start it. Open a repo with any of the commands above and
+**esc** steps back inside it, then quits. If you go to another repo from there,
+**0** brings you back.
+
+`hop .` in a folder of repos lists only those. If hop hasn't seen the folder
+before, it looks for the repos first.
+
+To see every repo after all, choose **All places** in **^k**, or click the repo's
+name at the top left. **^c** quits from anywhere.
+
+Want this every time? With `start = "here"` in
+[your settings](/docs/settings/#behaviour), `hop` alone does what `hop .` does, and
+`hop -a` opens all of Places.
+
+## Names that are commands
+
 A repo with a name that is also a hop command needs `--` first:
 `hop -- config`.
 

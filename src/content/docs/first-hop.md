@@ -38,7 +38,10 @@ the diff on the right.
 ## 4. Look around
 
 **2** shows the repo's files, **3** its commits, and **4** searches its text.
-**0** goes back to the list, from anywhere.
+**0** goes back to the list.
+
+Already in a repo? `hop .` opens just that one, and **esc** closes it again. More in
+[your shell](/docs/shell/#here).
 
 ## If you remember two keys
 

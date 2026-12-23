@@ -63,11 +63,12 @@ diff = "delta --paging=never --line-numbers --width={width}"
 | `file_ignore` | `[]` | More files to hide, such as `"*.lock"` |
 | `show_ignored` | `false` | Start with ignored files shown |
 
-## Behaviour
+## Behaviour {#behaviour}
 
 | Setting | Default | Does |
 | --- | --- | --- |
 | `auto_fetch` | `""` | [Fetch in the background](/docs/workspaces/#auto-fetch), such as `"30m"` |
+| `start` | `"everywhere"` | What `hop` alone opens: all of Places, or `"here"` for [this repo or folder](/docs/shell/#here) |
 | `keep_open` | `false` | Esc doesn't quit from the first screen; `^c` does |
 | `workers` | Number of CPUs | How many git processes run at once |
 

@@ -29,4 +29,5 @@ If you set `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, or `XDG_STATE_HOME`, hop uses tho
 
 1. Take the `hop init` line out of your shell's settings file.
 2. Delete `~/.local/bin/hop`.
-3. If you want its data gone too, delete the three `hop` folders above.
+3. If you added hop to Herdr, [remove it there](/docs/herdr/#remove-it).
+4. If you want its data gone too, delete the three `hop` folders above.

@@ -25,6 +25,9 @@ each with its file and lines:
 
 With Claude Code you can start a new session or continue the last one there.
 
+In [Herdr](/docs/herdr/), an agent already running in the repo can get them as its
+next message.
+
 **^y** copies the prompt instead, to paste anywhere. **Edit the feedback for AI**,
 in `^k`, opens it in your editor first.
 

@@ -18,7 +18,8 @@ The same key can do different things on different screens.
 | `go.cd` | `enter` | Go to the place or repo (cd) |
 | `go.open` | `→` | Open the selected folder or repo |
 | `go.back` | `←` | Back out of the opened folder |
-| `go.places` | `0` `esc` | Back to Places |
+| `go.places` | `0` `esc` | Back to where hop started |
+| `go.all-places` |  | Show all places |
 | `go.clear-filter` | `esc` | Clear the filter |
 | `go.line` |  | Go to line |
 
