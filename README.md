@@ -21,11 +21,10 @@ npm run art      # redraw the icons from the hare
 - **Guide:** `src/content/docs/<id>.md`, in the order of `docs` in
   `site.config.ts`. `actions.md` is generated; don't edit it.
 
-## Before it goes live
+## Deploying
+
+Pushing `main` deploys to GitHub Pages at https://hop.liliumapps.com.
 
 hop is open source but has no packaged release, so the site says to build it.
 When there is one, update `src/data/content.ts` (the last question and the
 facts), the closing section of the home page, and `src/content/docs/install.md`.
-The workflow in
-`.github/workflows` only runs by hand until then; turn on GitHub Pages and let it
-run on a push to `main`.

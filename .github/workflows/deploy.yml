@@ -1,8 +1,8 @@
 name: Deploy website
 
-# Run by hand until hop is released: this repository has no Pages site yet.
-# Then add `push: branches: [main]`, as on the other sites.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
