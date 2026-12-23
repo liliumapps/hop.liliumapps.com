@@ -1,14 +1,44 @@
 ---
 title: Install hop
 label: Install
-description: Build hop on macOS or Linux and add it to zsh, bash, or fish.
+description: Install hop with Homebrew or one command on macOS or Linux, and add it to zsh, bash, or fish.
 ---
 
 hop runs on macOS and Linux, and needs `git`. It is free and
-[open source](https://github.com/liliumapps/hop). There is no packaged release yet, so
-for now you build it.
+[open source](https://github.com/liliumapps/hop).
 
-## Build it
+## Homebrew, on macOS {#homebrew}
+
+```sh
+brew install --cask liliumapps/tap/hop
+```
+
+To update, run `brew upgrade --cask liliumapps/tap/hop`.
+
+## Installer, on macOS or Linux {#installer}
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/liliumapps/hop/main/install.sh | sh
+```
+
+It downloads the [latest release](https://github.com/liliumapps/hop/releases), checks
+it against the release's checksums, and puts hop in `~/.local/bin`. Run it again to
+update. For another folder or version, add options at the end:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/liliumapps/hop/main/install.sh | sh -s -- --install-dir /usr/local/bin
+```
+
+## Check it
+
+```sh
+hop --version
+```
+
+> **Command not found?** Add `export PATH="$HOME/.local/bin:$PATH"` to your
+> shell's settings file and open a new terminal.
+
+## Build it yourself {#build}
 
 You need [Go](https://go.dev/dl/) 1.25 or later.
 
@@ -18,18 +48,8 @@ cd hop
 make install
 ```
 
-This builds hop and puts it in `~/.local/bin`. Check that your shell finds it:
-
-```sh
-hop --version
-```
-
+This also puts hop in `~/.local/bin`; `make install PREFIX=/usr/local` picks another place.
 To update, run `git pull` and `make install` in that folder.
-
-> **Command not found?** Add `export PATH="$HOME/.local/bin:$PATH"` to your
-> shell's settings file and open a new terminal.
-
-To install somewhere else, set `PREFIX`: `make install PREFIX=/usr/local`.
 
 ## Add it to your shell {#shell}
 
