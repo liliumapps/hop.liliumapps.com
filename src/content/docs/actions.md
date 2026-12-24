@@ -38,7 +38,7 @@ The same key can do different things on different screens.
 | Id | Key | Does |
 | --- | --- | --- |
 | `open.editor` | `^e` | Open in the editor |
-| `open.folder` | `o` `^o` | Open in the file manager |
+| `open.folder` | `^o` | Open in the file manager |
 | `open.git-tool` | `g` `^g` | Open the git tool |
 | `open.remote` |  | Open on the remote |
 | `open.line-on-remote` |  | Open this line on the remote |
@@ -112,6 +112,10 @@ The same key can do different things on different screens.
 | `commit.undo` |  | Undo the last commit |
 | `commit.revert` |  | Revert the selected commit |
 | `commit.reset` |  | Reset the branch to the selected commit |
+| `commit.cherry-pick` |  | Cherry-pick a commit from another branch |
+| `commit.cherry-pick-to` |  | Cherry-pick the selected commit onto another branch |
+| `commit.fixup` |  | Add the staged files to the selected commit |
+| `commit.fold-fixups` |  | Fold fixup commits into the commits they fix |
 
 ## Branch
 
@@ -135,7 +139,7 @@ The same key can do different things on different screens.
 | --- | --- | --- |
 | `git.fetch` | `f` | Fetch |
 | `git.pull` | `U` | Pull (fast-forward) |
-| `git.pull-rebase` |  | Pull with rebase |
+| `git.pull-rebase` | `U` | Pull with rebase |
 | `git.push` | `P` | Push |
 | `git.force-push` |  | Force push with lease |
 
@@ -143,6 +147,7 @@ The same key can do different things on different screens.
 
 | Id | Key | Does |
 | --- | --- | --- |
+| `resolve.take` | `t` | Keep ours, theirs, or both in a conflict |
 | `resolve.abort` |  | Abort the merge, rebase, or revert |
 | `resolve.continue` |  | Continue the merge, rebase, or revert |
 
@@ -150,6 +155,8 @@ The same key can do different things on different screens.
 
 | Id | Key | Does |
 | --- | --- | --- |
+| `stage.select` | `V` | Select several files |
+| `stage.ignore` | `i` | Add the file to .gitignore |
 | `stage.toggle` | `space` | Stage or unstage the file |
 | `stage.stage` | `s` | Stage the hunk, lines, or file |
 | `stage.unstage` | `u` | Unstage the hunk, lines, or file |
@@ -175,6 +182,7 @@ The same key can do different things on different screens.
 | Id | Key | Does |
 | --- | --- | --- |
 | `history.file` |  | File history |
+| `history.restore` |  | Restore the file from the selected commit |
 | `history.blame` |  | Blame the line |
 | `history.full` |  | Show the full branch history |
 
@@ -182,8 +190,8 @@ The same key can do different things on different screens.
 
 | Id | Key | Does |
 | --- | --- | --- |
-| `review.next-hunk` | `n` | Next hunk or match |
-| `review.previous-hunk` | `N` | Previous hunk or match |
+| `review.next-hunk` | `n` | Next hunk, conflict, or match |
+| `review.previous-hunk` | `N` | Previous hunk, conflict, or match |
 | `review.next-section` | `}` | Next section or file in the diff |
 | `review.previous-section` | `{` | Previous section or file in the diff |
 | `review.jump-to-file` | `O` | Jump to a file in the diff |
@@ -200,6 +208,10 @@ The same key can do different things on different screens.
 
 | Id | Key | Does |
 | --- | --- | --- |
+| `file.menu` | `o` | Open, copy, or change the file or commit |
+| `file.show` |  | Open the file in Files at this line |
+| `file.open` |  | Open the file in the default app |
+| `file.reveal` |  | Show the file in the file manager |
 | `file.edit` | `e` | Edit the file at this line |
 | `file.next` | `]` | Next file or commit |
 | `file.previous` | `[` | Previous file or commit |
@@ -209,7 +221,7 @@ The same key can do different things on different screens.
 | `file.new` |  | New file |
 | `file.rename` |  | Rename or move the file |
 | `file.duplicate` |  | Duplicate the file |
-| `file.delete` |  | Delete the file |
+| `file.delete` |  | Move the file to the Trash |
 
 ## Files
 
@@ -243,8 +255,11 @@ The same key can do different things on different screens.
 
 | Id | Key | Does |
 | --- | --- | --- |
-| `agent.add` | `A` | Add to the prompt |
+| `agent.add` | `A` | Comment for an agent |
 | `agent.copy` | `^y` | Copy the feedback for AI |
+| `agent.delete` | `X` | Delete the comment |
+| `agent.next` | `)` | Next comment |
+| `agent.previous` | `(` | Previous comment |
 | `agent.edit` |  | Edit the feedback for AI |
 | `agent.send` | `a` | Send the feedback to an agent |
 

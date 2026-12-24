@@ -41,12 +41,24 @@ you never skip something you haven't read. The top right counts your progress.
 | `V`, then `s` or `u` | Only the lines you select |
 | `S` | Stash |
 
+For several files, press **V** on each one in the list. Then `space`, `D`, `x`, and
+**A** act on all of them. **esc** clears the selection.
+
+**i** adds an untracked file to `.gitignore`: only that file, its folder, or every
+file of its type.
+
 Diffs refresh as files change. hop won't stage from a diff that is out of
 date.
 
 ## Discard, and undo it {#discard}
 
 **D** discards a file, a hunk, or the selected lines. **z** brings them back.
+
+## Resolve conflicts {#conflicts}
+
+**n** and **N** go from one conflict to the next, through every file. **t** keeps a
+side: ours, theirs, or both for the conflict under the cursor, or one side for the
+whole file. **z** undoes it. When the file is right, **space** marks it resolved.
 
 ## Commit
 

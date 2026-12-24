@@ -12,11 +12,10 @@ name or by category, such as `branch`.
 | Key | Does |
 | --- | --- |
 | `f` | Fetch |
-| `U` | Pull, when it can move straight forward |
+| `U` | Pull. If both sides have new commits, it offers to rebase yours on top |
 | `P` | Push, setting the upstream if there isn't one |
 
-`^k` adds **Pull with rebase**, and **Force push with lease** when your branch
-and its upstream have diverged.
+`^k` adds **Force push with lease** when your branch and its upstream have diverged.
 
 ## Branches
 
@@ -32,19 +31,25 @@ the ones that are merged or gone from the remote.
 ## The log {#log}
 
 **3** lists the branch's commits, with **Compare with base** to see everything the
-branch adds. On a commit, `^k` can:
+branch adds. On a commit, **o** lists what you can do with it:
 
-- revert it,
-- reset the branch to it, keeping your changes,
+- restore a file from it, or bring back one it deleted (**z** undoes that),
+- add your staged files to it, now or as a fixup commit to fold in later,
+- cherry-pick it onto another branch,
+- revert it, or reset the branch to it, keeping your changes,
 - start a new branch from it.
+
+To bring a commit here instead, choose **Cherry-pick from another branch** in `^k`.
+It lists only the commits this branch doesn't have.
 
 **Undo the last commit** and **Amend the last commit** work from anywhere in the
 repo.
 
 ## When there's a conflict
 
-A pull with rebase, a rebase, or a revert that hits a conflict is called off, so
-nothing is left half done. A merge stays open for you to resolve. **Abort** and
+A pull with rebase, a rebase, a cherry-pick, or a revert that hits a conflict is called off, so
+nothing is left half done. A merge stays open for you to
+[resolve](/docs/changes/#conflicts). **Abort** and
 **Continue** are in `^k` under **Resolve**.
 
 ## Your git program

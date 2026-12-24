@@ -8,10 +8,19 @@ An agent writes the code, and you read it. hop makes the trip back short.
 
 ## 1. Leave notes
 
-In a diff, press **A** on a hunk. To be exact, press **V**, select lines, then
-**A**. Say what should change and press enter.
+Press **A** on a line and write what should change. The comment opens right under
+the code; enter saves it, and **^j** starts a new line. It works in diffs, and in
+any file you open in Files or Search.
 
-Notes stay until you clear them, even if you close hop.
+- For several lines, press **V**, select them, then **A**.
+- For a whole hunk, press **A** on its heading.
+- For a whole file, press **A** in the list of files. This works for any file,
+  changed or not, and for images too.
+- For several files at once, select them with **V** in Changes, then press **A**.
+
+Comments stay under their lines, even as the file changes or you close hop. Press
+**A** on one to edit it, or **X** to delete it. **(** and **)** go to the
+previous and next one.
 
 ## 2. Send them
 

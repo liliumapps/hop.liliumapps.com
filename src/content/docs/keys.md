@@ -44,7 +44,9 @@ screen you're on. You can [change most of them](/docs/settings/#keys).
 | `c` | Commit |
 | `S` | Stash |
 | `W` | Worktrees |
-| `e` `o` `g` | Editor, file manager, git program |
+| `e` `g` | Editor, git program |
+| `o` | Open the file or folder with…, file history, copy its path. On a commit, what to do with it |
+| `enter` | In a diff: open the file in Files at this line |
 | `r` | Refresh |
 | `b` `<` `>` | Hide or resize the sidebar |
 
@@ -55,9 +57,12 @@ screen you're on. You can [change most of them](/docs/settings/#keys).
 | `space` | Stage or unstage the file |
 | `s` `u` | Stage or unstage the hunk or selection |
 | `D` `z` | Discard, undo it |
+| `V` | Select several files, in the list |
+| `i` | Add to `.gitignore` |
+| `t` | Take a side of a conflict |
 | `x` | Reviewed |
 | `L` `M` | Since your last look, mark all as seen |
-| `n` `N` | Next and previous hunk |
+| `n` `N` | Next and previous hunk or conflict |
 | `]` `[` | Next and previous file |
 | `v` `w` `p` | Layout, whole file, rendered file |
 | `O` | Jump to a file in the diff |
@@ -69,6 +74,7 @@ screen you're on. You can [change most of them](/docs/settings/#keys).
 | `V` | Select lines |
 | `y` `Y` `C` | Copy the text, `path:line`, or a Markdown block |
 | `A` | Add a note |
+| `(` `)` | Previous and next comment |
 | `a` | Send the notes to an agent |
 | `^y` | Copy the notes as a prompt |
 

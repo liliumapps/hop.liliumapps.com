@@ -93,6 +93,8 @@ control, alt, and function keys work there.
 
 ## The command list {#palette}
 
+`^k` opens with the commands you're likely to want. Type to search all of them.
+
 `[actions]` hides or promotes actions in `^k`, by id or pattern. Hidden ones keep
 their keys.
 
