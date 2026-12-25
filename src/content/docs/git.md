@@ -31,7 +31,14 @@ the ones that are merged or gone from the remote.
 ## The log {#log}
 
 **3** lists the branch's commits, with **Compare with base** to see everything the
-branch adds. On a commit, **o** lists what you can do with it:
+branch adds.
+
+The files that the selected commit changed show as a tree below the list. **tab** moves
+from the commits to the files, then to the diff. Select a file to scroll the diff to it;
+as you scroll the diff, the tree follows. **enter** on a folder folds it. On a short
+terminal the tree hides, and **O** lists the files instead.
+
+On a commit, **o** lists what you can do with it:
 
 - restore a file from it, or bring back one it deleted (**z** undoes that),
 - add your staged files to it, now or as a fixup commit to fold in later,
@@ -44,6 +51,20 @@ It lists only the commits this branch doesn't have.
 
 **Undo the last commit** and **Amend the last commit** work from anywhere in the
 repo.
+
+## Compare two refs {#compare}
+
+Choose **Compare two refs** in **^k**, then pick a source and a destination: a branch,
+a tag, or a recent commit. You can also type anything git understands, such as
+`HEAD~3` or a full hash. To start from a commit in the log, press **o** on it and
+choose **Compare with**.
+
+The log then shows **all changes** and, below it, the commits that only the source has.
+
+- **s** swaps source and destination.
+- **d** switches between what the source added since the two split, like a pull
+  request, and every difference between them, which suits comparing two tags.
+- **esc** returns to the full log.
 
 ## When there's a conflict
 

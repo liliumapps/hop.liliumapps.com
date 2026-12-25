@@ -131,6 +131,7 @@ The same key can do different things on different screens.
 | `branch.delete` |  | Delete a branch |
 | `branch.clean-up` |  | Clean up merged and gone branches |
 | `branch.compare` |  | Compare with the branch base |
+| `branch.compare-refs` |  | Compare two refs |
 | `branch.details` |  | Branch and sync details |
 
 ## Sync
@@ -185,6 +186,9 @@ The same key can do different things on different screens.
 | `history.restore` |  | Restore the file from the selected commit |
 | `history.blame` |  | Blame the line |
 | `history.full` |  | Show the full branch history |
+| `history.compare` |  | Compare the selected commit with another ref |
+| `history.compare-swap` | `s` | Swap the source and destination of a comparison |
+| `history.compare-direct` | `d` | Compare directly, or since the two split |
 
 ## Review
 
